@@ -1,0 +1,126 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>para mi amor</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <div class="container">
+    <h1>Para Mi Cachetona ❤️</h1>
+    <div class="cards">
+        <div class="card" onclick="revealCard(this)">
+            <div class="front">💌</div>
+            <div class="back">Desde que te conocí supe que tus ojos serian mis estrellas  ❤️🌎</div>
+        </div>
+        <div class="card" onclick="revealCard(this)">
+            <div class="front">💌</div>
+            <div class="back">Tu sonrisa hace que cada día, por más malo que sea siempre sera la cura de mi vida bb ❤️ 🥰🥳</div>
+        </div>
+        <div class="card" onclick="revealCard(this)">
+            <div class="front">💌</div>
+            <div class="back">Eres una niña hermosa y unica, sin duda el amor de mi vida, que se preocupa por mi♥️♥️</div>
+        </div>
+        <div class="card" onclick="revealCard(this)">
+            <div class="front">💌</div>
+            <div class="back">No hay un solo día en el que no piense que eres el amor de mi vida, y te quiero siempre conmigo amor ❤️❤️❤️</div>
+        </div>
+        <div class="card" onclick="revealCard(this)">
+            <div class="front">💌</div>
+            <div class="back">Sé que es muy pronto amor, pero me prometes que siempre estaras conmigo? ❤️❤️💍</div>
+        </div>
+    </div>
+    <div class="final-message" id="finalMessage">
+        <p>Te Amooo Mucho, mi amor! ❤️❤️</p>
+    </div>
+</div>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
+<style>body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-color: pink;
+}
+
+.container {
+    margin-top: 50px;
+}
+
+h1 {
+    font-size: 24px;
+    color: red;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.card {
+    width: 150px;
+    height: 150px;
+    background: white;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    cursor: pointer;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+    position: relative;
+}
+
+.card .front, .card .back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    box-sizing: border-box;
+    border-radius: 10px;
+}
+
+.card .front {
+    background: white;
+}
+
+.card .back {
+    background: lightcoral;
+    color: white;
+    font-size: 14px;
+    transform: rotateY(180deg);
+}
+
+.card.revealed {
+    transform: rotateY(180deg);
+}
+
+.final-message {
+    display: none;
+    margin-top: 20px;
+    font-size: 20px;
+    color: darkred;
+}</style><script>let revealedCount = 0;
+
+function revealCard(card) {
+    if (!card.classList.contains("revealed")) {
+        card.classList.add("revealed");
+        revealedCount++;
+
+        if (revealedCount === 5) {
+            document.getElementById("finalMessage").style.display = "block";
+        }
+    }
+}</script>
